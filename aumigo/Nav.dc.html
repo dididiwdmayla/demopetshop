@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>body{margin:0} a{color:#2B2277;text-decoration:none} a:hover{color:#FF6B2C}</style>
+</helmet>
+<div style="position:fixed;top:0;left:0;right:0;z-index:90;transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;background:{{ barBg }};backdrop-filter:{{ barBlur }};-webkit-backdrop-filter:{{ barBlur }};box-shadow:{{ barShadow }}">
+  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,44px)">
+    <a href="Home.dc.html" aria-label="Aumigo e Cia — início" style="font-family:'Instrument Serif',serif;font-size:26px;letter-spacing:-0.01em;color:#2B2277;white-space:nowrap">Aumigo <span style="color:#FF6B2C;font-style:italic">&amp;</span> Cia</a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Principal" style="display:flex;align-items:center;gap:clamp(18px,2.6vw,34px)">
+        <sc-for list="{{ links }}" as="lk" hint-placeholder-count="4">
+          <a href="{{ lk.href }}" style="font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:{{ lk.weight }};color:{{ lk.color }};position:relative;padding:4px 0;transition:color .25s" style-hover="color:#FF6B2C">{{ lk.label }}</a>
+        </sc-for>
+        <a href="Agendamento.dc.html" style="font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#FFF6EA;background:#FF6B2C;padding:11px 22px;border-radius:999px;transition:background .25s, transform .25s" style-hover="background:#2B2277;color:#FFF6EA;transform:translateY(-2px)">Agendar</a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Abrir menu" style="background:none;border:none;cursor:pointer;padding:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+        <span style="display:block;width:26px;height:2px;background:#2B2277;border-radius:2px;transition:transform .3s, opacity .3s;transform:{{ bar1T }}"></span>
+        <span style="display:block;width:18px;height:2px;background:#2B2277;border-radius:2px;transition:opacity .3s;opacity:{{ bar2O }}"></span>
+        <span style="display:block;width:26px;height:2px;background:#2B2277;border-radius:2px;transition:transform .3s;transform:{{ bar3T }}"></span>
+      </button>
+    </sc-if>
+  </div>
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:80;background:#FFF6EA;display:flex;flex-direction:column;justify-content:center;padding:0 32px;animation:aumigoMenuIn .35s cubic-bezier(.22,1,.36,1)">
+    <nav aria-label="Menu móvel" style="display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ mobileLinks }}" as="lk" hint-placeholder-count="5">
+        <a href="{{ lk.href }}" style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1.15;color:{{ lk.color }};opacity:0;animation:aumigoLinkIn .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:{{ lk.delay }}" style-hover="color:#FF6B2C">{{ lk.label }}</a>
+      </sc-for>
+    </nav>
+    <a href="Agendamento.dc.html" style="margin-top:36px;align-self:flex-start;font-family:'Instrument Sans',sans-serif;font-size:17px;font-weight:600;color:#FFF6EA;background:#FF6B2C;padding:16px 32px;border-radius:999px;opacity:0;animation:aumigoLinkIn .5s cubic-bezier(.22,1,.36,1) .35s forwards">Agendar horário</a>
+    <div style="position:absolute;bottom:32px;left:32px;font-family:'Instrument Sans',sans-serif;font-size:13px;color:#6A64A8">Rua das Acácias, 128 · Seg a Sáb, 8h–19h</div>
+  </div>
+</sc-if>
+<helmet>
+<style>@keyframes aumigoMenuIn{from{opacity:0}to{opacity:1}}@keyframes aumigoLinkIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}</style>
+</helmet>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;90px&quot;},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;home&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;servicos&quot;,&quot;sobre&quot;,&quot;agendamento&quot;,&quot;contato&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { scrolled: false, mobile: false, open: false };
+  componentDidMount() {
+    this._onScroll = () => this.setState({ scrolled: window.scrollY > 24 });
+    this._onResize = () => {
+      const mobile = window.innerWidth < 900;
+      this.setState((s) => ({ mobile, open: mobile ? s.open : false }));
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onResize);
+    this._onScroll(); this._onResize();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+  }
+  renderVals() {
+    const { scrolled, mobile, open } = this.state;
+    const active = this.props.active || '';
+    const pages = [
+      { id: 'home', label: 'Início', href: 'Home.dc.html' },
+      { id: 'servicos', label: 'Serviços', href: 'Servicos.dc.html' },
+      { id: 'sobre', label: 'Sobre', href: 'Sobre.dc.html' },
+      { id: 'contato', label: 'Contato', href: 'Contato.dc.html' },
+    ];
+    const links = pages.map((p) => ({
+      ...p,
+      color: p.id === active ? '#FF6B2C' : '#2B2277',
+      weight: p.id === active ? 600 : 500,
+    }));
+    const mobileLinks = links.concat([{ label: 'Agendamento', href: 'Agendamento.dc.html', color: active === 'agendamento' ? '#FF6B2C' : '#2B2277' }])
+      .map((lk, i) => ({ ...lk, delay: (i * 60) + 'ms' }));
+    const solid = scrolled || open;
+    return {
+      links, mobileLinks,
+      desktop: !mobile,
+      mobile, open,
+      toggleMenu: () => this.setState((s) => ({ open: !s.open })),
+      barBg: open ? 'transparent' : (solid ? 'rgba(255,246,234,0.88)' : 'transparent'),
+      barBlur: solid && !open ? 'blur(14px)' : 'none',
+      barShadow: solid && !open ? '0 1px 0 rgba(43,34,119,0.08)' : 'none',
+      bar1T: open ? 'translateY(7px) rotate(45deg)' : 'none',
+      bar2O: open ? 0 : 1,
+      bar3T: open ? 'translateY(-7px) rotate(-45deg)' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

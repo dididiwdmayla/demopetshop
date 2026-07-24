@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script src="./transitions.js"></script>
+<style>
+body{margin:0;background:#FFF6EA;color:#2B2277;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B2277;text-decoration:none} a:hover{color:#FF6B2C}
+::selection{background:#FF6B2C;color:#FFF6EA}
+input:focus, textarea:focus{outline:2px solid #FF6B2C;outline-offset:1px;border-color:transparent!important}
+@keyframes aumigoStepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes aumigoPop{0%{transform:scale(0.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<dc-import name="Nav" active="agendamento" hint-size="100%,72px"></dc-import>
+
+<main style="max-width:880px;margin:0 auto;padding:clamp(120px,16vh,160px) clamp(20px,4vw,44px) clamp(72px,10vw,110px)">
+  <header style="text-align:center;margin-bottom:clamp(36px,5vw,52px)">
+    <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,5.4vw,66px);letter-spacing:-0.02em;line-height:1.05">Vamos marcar esse <em style="color:#FF6B2C;font-style:italic">mimo</em>?</h1>
+    <p style="margin:16px auto 0;max-width:440px;font-size:16px;line-height:1.6;color:#55517D">{{ headerSub }}</p>
+  </header>
+
+  <sc-if value="{{ showStepper }}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="Etapas do agendamento" style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:clamp(36px,5vw,52px);flex-wrap:wrap">
+      <sc-for list="{{ stepper }}" as="sp" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px">
+            <div aria-current="{{ sp.current }}" style="width:38px;height:38px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;background:{{ sp.bg }};color:{{ sp.fg }};border:2px solid {{ sp.border }};transition:background .35s, border-color .35s, color .35s">{{ sp.mark }}</div>
+            <span style="font-size:11.5px;font-weight:{{ sp.labelWeight }};color:{{ sp.labelColor }};text-align:center">{{ sp.label }}</span>
+          </div>
+          <sc-if value="{{ sp.hasLine }}" hint-placeholder-val="{{ false }}">
+            <div style="width:clamp(16px,4vw,44px);height:2px;background:{{ sp.lineColor }};margin:0 4px 22px;transition:background .35s"></div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+    <section aria-label="Escolha o serviço" style="animation:aumigoStepIn .4s cubic-bezier(.22,1,.36,1)">
+      <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">O que ele vai ganhar hoje?</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px">
+        <sc-for list="{{ serviceCards }}" as="sc" hint-placeholder-count="6">
+          <button onClick="{{ sc.pick }}" aria-pressed="{{ sc.selected }}" style="text-align:left;cursor:pointer;font-family:'Instrument Sans',sans-serif;background:{{ sc.bg }};border:2px solid {{ sc.border }};border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .25s, background .25s, transform .25s" style-hover="border-color:#FF6B2C;transform:translateY(-3px)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span style="font-family:'Instrument Serif',serif;font-size:22px;color:#2B2277">{{ sc.name }}</span>
+              <span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:999px;border:2px solid {{ sc.dotBorder }};background:{{ sc.dotBg }};transition:background .25s, border-color .25s"></span>
+            </div>
+            <span style="font-size:13.5px;line-height:1.5;color:#55517D">{{ sc.desc }}</span>
+            <span style="font-size:12.5px;font-weight:600;color:#6A64A8;margin-top:2px">{{ sc.meta }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ err1 }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:16px 0 0;font-size:14px;color:#C2410C;font-weight:600">Escolha um serviço para continuar 🐾</p></sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Porte e dados do pet" style="animation:aumigoStepIn .4s cubic-bezier(.22,1,.36,1)">
+      <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Sobre o seu pet</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px">
+        <sc-for list="{{ sizeCards }}" as="sz" hint-placeholder-count="3">
+          <button onClick="{{ sz.pick }}" aria-pressed="{{ sz.selected }}" style="cursor:pointer;font-family:'Instrument Sans',sans-serif;background:{{ sz.bg }};border:2px solid {{ sz.border }};border-radius:20px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .25s, background .25s, transform .25s" style-hover="border-color:#FF6B2C;transform:translateY(-3px)">
+            <span aria-hidden="true" style="font-size:30px;transform:{{ sz.scale }};transition:transform .3s">{{ sz.emoji }}</span>
+            <span style="font-size:16px;font-weight:600;color:#2B2277">{{ sz.label }}</span>
+            <span style="font-size:13px;color:#6A64A8">{{ sz.hint }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ err2size }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:12px 0 0;font-size:14px;color:#C2410C;font-weight:600">Escolha o porte do seu pet</p></sc-if>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:26px">
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#3B3585">Nome do pet
+          <input value="{{ petName }}" onChange="{{ setPetName }}" placeholder="Ex.: Farofa" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid {{ petNameBorder }};background:#FFFFFF;color:#2B2277;transition:border-color .25s">
+          <sc-if value="{{ err2name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;color:#C2410C">Como ele atende? Precisamos do nome 🙂</span></sc-if>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#3B3585">Algo que a gente precise saber? <span style="font-weight:400;color:#8D89BB">(opcional)</span>
+          <textarea value="{{ petNotes }}" onChange="{{ setPetNotes }}" rows="3" placeholder="Medos, alergias, manias, pelagem embolada, fase de dieta..." style="font-family:'Instrument Sans',sans-serif;font-size:15px;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(43,34,119,0.2);background:#FFFFFF;color:#2B2277;resize:vertical"></textarea>
+        </label>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Data e horário" style="animation:aumigoStepIn .4s cubic-bezier(.22,1,.36,1)">
+      <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Quando fica bom pra vocês?</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+        <div style="flex:1 1 320px;min-width:min(100%,290px);background:#FFFFFF;border:1.5px solid rgba(43,34,119,0.12);border-radius:24px;padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <button onClick="{{ prevMonth }}" aria-label="Mês anterior" disabled="{{ prevDisabled }}" style="cursor:pointer;background:none;border:1.5px solid rgba(43,34,119,0.2);border-radius:999px;width:36px;height:36px;font-size:16px;color:#2B2277;opacity:{{ prevOpacity }};transition:border-color .25s" style-hover="border-color:#FF6B2C">←</button>
+            <span style="font-family:'Instrument Serif',serif;font-size:21px;text-transform:capitalize">{{ monthLabel }}</span>
+            <button onClick="{{ nextMonth }}" aria-label="Próximo mês" style="cursor:pointer;background:none;border:1.5px solid rgba(43,34,119,0.2);border-radius:999px;width:36px;height:36px;font-size:16px;color:#2B2277;transition:border-color .25s" style-hover="border-color:#FF6B2C">→</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px">
+            <sc-for list="{{ weekDays }}" as="wd" hint-placeholder-count="7"><span style="text-align:center;font-size:11.5px;font-weight:600;color:#8D89BB;padding:4px 0">{{ wd }}</span></sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+            <sc-for list="{{ calendarCells }}" as="c" hint-placeholder-count="35">
+              <button onClick="{{ c.pick }}" disabled="{{ c.disabled }}" aria-pressed="{{ c.selected }}" style="cursor:{{ c.cursor }};font-family:'Instrument Sans',sans-serif;aspect-ratio:1;border-radius:12px;border:none;font-size:14px;font-weight:{{ c.weight }};background:{{ c.bg }};color:{{ c.fg }};transition:background .2s, color .2s">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:#8D89BB">Fechado aos domingos. Dias passados indisponíveis.</p>
+        </div>
+        <div style="flex:1 1 280px;min-width:min(100%,260px)">
+          <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+            <h3 style="margin:0 0 14px;font-size:15px;font-weight:600;color:#3B3585">Horários para <span style="color:#FF6B2C">{{ dateLabel }}</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px">
+              <sc-for list="{{ slotCards }}" as="sl" hint-placeholder-count="9">
+                <button onClick="{{ sl.pick }}" disabled="{{ sl.taken }}" aria-pressed="{{ sl.selected }}" style="cursor:{{ sl.cursor }};font-family:'Instrument Sans',sans-serif;padding:13px 6px;border-radius:14px;font-size:15px;font-weight:600;border:2px solid {{ sl.border }};background:{{ sl.bg }};color:{{ sl.fg }};text-decoration:{{ sl.deco }};transition:border-color .2s, background .2s, transform .2s" style-hover="transform:translateY(-2px)">{{ sl.time }}</button>
+              </sc-for>
+            </div>
+            <p style="margin:14px 0 0;font-size:12.5px;color:#8D89BB">Horários riscados já foram reservados.</p>
+          </sc-if>
+          <sc-if value="{{ noDate }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1.5px dashed rgba(43,34,119,0.25);border-radius:20px;padding:40px 24px;text-align:center;color:#8D89BB;font-size:15px">← Escolha um dia no calendário para ver os horários livres</div>
+          </sc-if>
+          <sc-if value="{{ err3 }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:14px 0 0;font-size:14px;color:#C2410C;font-weight:600">Escolha dia e horário para continuar</p></sc-if>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Dados do tutor" style="animation:aumigoStepIn .4s cubic-bezier(.22,1,.36,1);max-width:520px;margin:0 auto">
+      <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Agora, sobre você</h2>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#3B3585">Seu nome
+          <input value="{{ ownerName }}" onChange="{{ setOwnerName }}" placeholder="Nome e sobrenome" autocomplete="name" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid {{ ownerNameBorder }};background:#FFFFFF;color:#2B2277;transition:border-color .25s">
+          <sc-if value="{{ err4name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;color:#C2410C">Precisamos saber quem vem com ele 🙂</span></sc-if>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#3B3585">WhatsApp
+          <input value="{{ ownerPhone }}" onChange="{{ setOwnerPhone }}" placeholder="(11) 90000-0000" inputmode="tel" autocomplete="tel" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid {{ ownerPhoneBorder }};background:#FFFFFF;color:#2B2277;transition:border-color .25s">
+          <sc-if value="{{ err4phone }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;color:#C2410C">Digite um telefone válido com DDD — é por ele que avisamos quando o pet estiver pronto</span></sc-if>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#3B3585">E-mail <span style="font-weight:400;color:#8D89BB">(opcional, para o lembrete)</span>
+          <input value="{{ ownerEmail }}" onChange="{{ setOwnerEmail }}" placeholder="voce@email.com" inputmode="email" autocomplete="email" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(43,34,119,0.2);background:#FFFFFF;color:#2B2277">
+        </label>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isStep5 }}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Confirmação" style="animation:aumigoStepIn .4s cubic-bezier(.22,1,.36,1);max-width:560px;margin:0 auto;text-align:center">
+      <div aria-hidden="true" style="width:88px;height:88px;margin:0 auto 24px;border-radius:50% 46% 52% 48% / 48% 52% 46% 54%;background:#FF6B2C;display:flex;align-items:center;justify-content:center;animation:aumigoPop .6s cubic-bezier(.22,1,.36,1)">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L 9.5 18 L 20 6.5"></path></svg>
+      </div>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4vw,42px);letter-spacing:-0.02em">Tudo certo, <em style="color:#FF6B2C;font-style:italic">{{ confirmPetName }}</em> tem hora marcada!</h2>
+      <p style="margin:14px auto 0;max-width:400px;font-size:16px;line-height:1.6;color:#55517D">Protocolo <strong>{{ protocol }}</strong>. Enviamos a confirmação no seu WhatsApp. Pode avisar que o dia de spa vem aí. 🐾</p>
+      <div style="background:#FFFFFF;border:1.5px solid rgba(43,34,119,0.12);border-radius:24px;padding:28px;margin-top:32px;text-align:left;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ summary }}" as="row" hint-placeholder-count="6">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px dashed rgba(43,34,119,0.12);padding-bottom:12px">
+            <span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8D89BB;flex:none">{{ row.k }}</span>
+            <span style="font-size:16px;color:#2B2277;text-align:right">{{ row.v }}</span>
+          </div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8D89BB">Valor estimado</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:26px;color:#FF6B2C">{{ estPrice }}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+        <a href="Home.dc.html" style="font-size:15px;font-weight:600;color:#2B2277;border:1.5px solid rgba(43,34,119,0.3);padding:15px 30px;border-radius:999px;transition:border-color .25s, background .25s" style-hover="border-color:#2B2277;background:#2B2277;color:#FFF6EA">Voltar ao início</a>
+        <button onClick="{{ restart }}" style="cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#FFF6EA;background:#FF6B2C;border:none;padding:15px 30px;border-radius:999px;transition:background .25s" style-hover="background:#2B2277">Agendar outro pet</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ showNavButtons }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:clamp(36px,5vw,48px);gap:14px">
+      <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goBack }}" style="cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#2B2277;background:none;border:1.5px solid rgba(43,34,119,0.3);padding:15px 28px;border-radius:999px;transition:border-color .25s" style-hover="border-color:#2B2277">← Voltar</button>
+      </sc-if>
+      <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+      <button onClick="{{ goNext }}" disabled="{{ submitting }}" style="cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:16px;font-weight:600;color:#FFF6EA;background:#FF6B2C;border:none;padding:16px 36px;border-radius:999px;transition:background .25s, transform .25s;opacity:{{ nextOpacity }}" style-hover="background:#2B2277;transform:translateY(-2px)">{{ nextLabel }}</button>
+    </div>
+  </sc-if>
+</main>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    step: 1, data: null,
+    service: null, petSize: null, petName: '', petNotes: '',
+    date: null, timeSlot: null, calMonth: null,
+    ownerName: '', ownerPhone: '', ownerEmail: '',
+    attempted: false, submitting: false, protocol: null,
+  };
+  componentDidMount() {
+    import('./booking-data.js').then((mod) => {
+      const now = new Date();
+      this.setState({ data: mod, calMonth: new Date(now.getFullYear(), now.getMonth(), 1) });
+    });
+  }
+  fmtPhone(v) {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d;
+    if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  }
+  valid(step) {
+    const s = this.state;
+    if (step === 1) return !!s.service;
+    if (step === 2) return !!s.petSize && s.petName.trim().length > 0;
+    if (step === 3) return !!s.date && !!s.timeSlot;
+    if (step === 4) return s.ownerName.trim().length > 1 && s.ownerPhone.replace(/\D/g, '').length >= 10;
+    return true;
+  }
+  async next() {
+    const { step, data } = this.state;
+    if (!this.valid(step)) { this.setState({ attempted: true }); return; }
+    if (step === 4) {
+      this.setState({ submitting: true });
+      const s = this.state;
+      const res = await data.submitBooking({ service: s.service, petSize: s.petSize, petName: s.petName, petNotes: s.petNotes, date: s.date.toISOString().slice(0, 10), timeSlot: s.timeSlot, ownerName: s.ownerName, ownerPhone: s.ownerPhone, ownerEmail: s.ownerEmail });
+      this.setState({ submitting: false, protocol: res.protocol, step: 5, attempted: false });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    this.setState({ step: step + 1, attempted: false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  renderVals() {
+    const s = this.state;
+    const data = s.data;
+    const set = (k, fmt) => (e) => this.setState({ [k]: fmt ? fmt(e.target.value) : e.target.value });
+    const stepNames = ['Serviço', 'Seu pet', 'Data', 'Você', 'Pronto!'];
+    const stepper = stepNames.map((label, i) => {
+      const n = i + 1;
+      const done = s.step > n, current = s.step === n;
+      return {
+        label, mark: done ? '✓' : String(n), current: current ? 'step' : undefined,
+        bg: done ? '#2B2277' : current ? '#FF6B2C' : 'transparent',
+        fg: done || current ? '#FFF6EA' : '#8D89BB',
+        border: done ? '#2B2277' : current ? '#FF6B2C' : 'rgba(43,34,119,0.25)',
+        labelColor: current ? '#2B2277' : '#8D89BB',
+        labelWeight: current ? 600 : 500,
+        hasLine: n < 5,
+        lineColor: done ? '#2B2277' : 'rgba(43,34,119,0.18)',
+      };
+    });
+    const vals = {
+      headerSub: s.step === 5 ? 'Anota aí na agenda dele (a gente sabe que ele tem uma).' : 'Cinco passinhos e pronto. Mais fácil que convencer um gato a entrar na caixa de transporte.',
+      showStepper: s.step < 5, stepper,
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3, isStep4: s.step === 4, isStep5: s.step === 5,
+      showNavButtons: s.step < 5,
+      canBack: s.step > 1, noBack: s.step === 1,
+      goBack: () => { this.setState({ step: s.step - 1, attempted: false }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goNext: () => this.next(),
+      nextLabel: s.submitting ? 'Enviando...' : s.step === 4 ? 'Confirmar agendamento' : 'Continuar →',
+      nextOpacity: s.submitting ? 0.6 : 1,
+      submitting: s.submitting,
+      err1: s.attempted && s.step === 1 && !this.valid(1),
+      serviceCards: [], sizeCards: [], calendarCells: [], slotCards: [], summary: [],
+      weekDays: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+      petName: s.petName, petNotes: s.petNotes,
+      setPetName: set('petName'), setPetNotes: set('petNotes'),
+      err2size: s.attempted && s.step === 2 && !s.petSize,
+      err2name: s.attempted && s.step === 2 && !s.petName.trim(),
+      petNameBorder: s.attempted && s.step === 2 && !s.petName.trim() ? '#C2410C' : 'rgba(43,34,119,0.2)',
+      ownerName: s.ownerName, ownerPhone: s.ownerPhone, ownerEmail: s.ownerEmail,
+      setOwnerName: set('ownerName'), setOwnerPhone: set('ownerPhone', (v) => this.fmtPhone(v)), setOwnerEmail: set('ownerEmail'),
+      err4name: s.attempted && s.step === 4 && s.ownerName.trim().length <= 1,
+      err4phone: s.attempted && s.step === 4 && s.ownerPhone.replace(/\D/g, '').length < 10,
+      ownerNameBorder: s.attempted && s.step === 4 && s.ownerName.trim().length <= 1 ? '#C2410C' : 'rgba(43,34,119,0.2)',
+      ownerPhoneBorder: s.attempted && s.step === 4 && s.ownerPhone.replace(/\D/g, '').length < 10 ? '#C2410C' : 'rgba(43,34,119,0.2)',
+      hasDate: !!s.date, noDate: !s.date,
+      err3: s.attempted && s.step === 3 && !this.valid(3),
+      dateLabel: '', monthLabel: '', prevDisabled: true, prevOpacity: 0.4,
+      prevMonth: () => {}, nextMonth: () => {},
+      confirmPetName: s.petName || 'seu pet', protocol: s.protocol || '', estPrice: '',
+      restart: () => this.setState({ step: 1, service: null, petSize: null, petName: '', petNotes: '', date: null, timeSlot: null, ownerName: s.ownerName, ownerPhone: s.ownerPhone, ownerEmail: s.ownerEmail, attempted: false, protocol: null }),
+    };
+    if (!data) return vals;
+    vals.serviceCards = data.SERVICES.map((sv) => {
+      const sel = s.service === sv.id;
+      return {
+        name: sv.name, desc: sv.desc,
+        meta: `${sv.duration} · a partir de R$ ${sv.prices.P}`,
+        selected: sel,
+        bg: sel ? 'rgba(255,107,44,0.08)' : '#FFFFFF',
+        border: sel ? '#FF6B2C' : 'rgba(43,34,119,0.14)',
+        dotBorder: sel ? '#FF6B2C' : 'rgba(43,34,119,0.3)',
+        dotBg: sel ? '#FF6B2C' : 'transparent',
+        pick: () => this.setState({ service: sv.id }),
+      };
+    });
+    vals.sizeCards = data.SIZES.map((sz) => {
+      const sel = s.petSize === sz.id;
+      return { ...sz, selected: sel, scale: sel ? 'scale(1.2)' : 'none', bg: sel ? 'rgba(255,107,44,0.08)' : '#FFFFFF', border: sel ? '#FF6B2C' : 'rgba(43,34,119,0.14)', pick: () => this.setState({ petSize: sz.id }) };
+    });
+    if (s.calMonth) {
+      const m = s.calMonth;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      vals.monthLabel = m.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      const sameMonth = m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth();
+      vals.prevDisabled = sameMonth; vals.prevOpacity = sameMonth ? 0.35 : 1;
+      vals.prevMonth = () => { if (!sameMonth) this.setState({ calMonth: new Date(m.getFullYear(), m.getMonth() - 1, 1) }); };
+      vals.nextMonth = () => this.setState({ calMonth: new Date(m.getFullYear(), m.getMonth() + 1, 1) });
+      const cells = [];
+      const firstDow = new Date(m.getFullYear(), m.getMonth(), 1).getDay();
+      const daysIn = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < firstDow; i++) cells.push({ label: '', disabled: true, cursor: 'default', bg: 'transparent', fg: 'transparent', weight: 400, pick: () => {} });
+      for (let d = 1; d <= daysIn; d++) {
+        const date = new Date(m.getFullYear(), m.getMonth(), d);
+        const open = data.isDateOpen(date);
+        const sel = s.date && date.getTime() === s.date.getTime();
+        cells.push({
+          label: String(d), disabled: !open, selected: sel,
+          cursor: open ? 'pointer' : 'default',
+          bg: sel ? '#FF6B2C' : open ? '#EFEBFF' : 'transparent',
+          fg: sel ? '#FFF6EA' : open ? '#2B2277' : 'rgba(43,34,119,0.28)',
+          weight: sel ? 700 : 500,
+          pick: () => this.setState({ date, timeSlot: null }),
+        });
+      }
+      vals.calendarCells = cells;
+    }
+    if (s.date) {
+      const iso = s.date.toISOString().slice(0, 10);
+      vals.dateLabel = s.date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      vals.slotCards = data.getAvailableSlots(iso).map((sl) => {
+        const sel = s.timeSlot === sl.time;
+        return {
+          time: sl.time, taken: sl.taken, selected: sel,
+          cursor: sl.taken ? 'default' : 'pointer',
+          border: sel ? '#FF6B2C' : sl.taken ? 'rgba(43,34,119,0.08)' : 'rgba(43,34,119,0.18)',
+          bg: sel ? '#FF6B2C' : sl.taken ? 'rgba(43,34,119,0.04)' : '#FFFFFF',
+          fg: sel ? '#FFF6EA' : sl.taken ? 'rgba(43,34,119,0.3)' : '#2B2277',
+          deco: sl.taken ? 'line-through' : 'none',
+          pick: () => this.setState({ timeSlot: sl.time }),
+        };
+      });
+    }
+    if (s.step === 5) {
+      const sv = data.SERVICES.find((x) => x.id === s.service);
+      const sz = data.SIZES.find((x) => x.id === s.petSize);
+      vals.summary = [
+        { k: 'Serviço', v: sv ? sv.name : '' },
+        { k: 'Pet', v: `${s.petName} · porte ${sz ? sz.label.toLowerCase() : ''}` },
+        { k: 'Data', v: s.date ? s.date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) : '' },
+        { k: 'Horário', v: s.timeSlot || '' },
+        { k: 'Tutor(a)', v: s.ownerName },
+        { k: 'WhatsApp', v: s.ownerPhone },
+      ];
+      vals.estPrice = sv && sz ? `R$ ${sv.prices[sz.id]}` : '';
+    }
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

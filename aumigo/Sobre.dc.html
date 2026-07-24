@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script src="./fx.js"></script>
+<script src="./transitions.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFF6EA;color:#2B2277;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B2277;text-decoration:none} a:hover{color:#FF6B2C}
+::selection{background:#FF6B2C;color:#FFF6EA}
+</style>
+</helmet>
+<dc-import name="Nav" active="sobre" hint-size="100%,72px"></dc-import>
+
+<header style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(130px,17vh,180px) clamp(20px,4vw,44px) clamp(48px,6vw,80px)">
+  <p data-reveal="0" style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#6A64A8">Sobre nós</p>
+  <h1 data-reveal="80" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-0.02em;max-width:900px;text-wrap:balance">Começou com uma cadela chamada <em style="color:#FF6B2C;font-style:italic">Farofa</em>.</h1>
+<div aria-hidden="true" style="position:absolute;pointer-events:none;right:8%;top:45%;opacity:.55;transform:rotate(12deg)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FF6F91" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M4.6 9.5c4 3 10.8 3 14.8 0M4.6 14.5c4-3 10.8-3 14.8 0M9.5 4.6c-3 4-3 10.8 0 14.8M14.5 4.6c3 4 3 10.8 0 14.8"></path><path d="M20 12l3.4 4"></path></svg></div>
+</header>
+
+<section aria-label="Nossa história" style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px) clamp(72px,10vw,110px);display:flex;flex-wrap:wrap;gap:clamp(36px,5vw,72px);align-items:flex-start">
+  <div data-reveal="0" style="flex:1 1 420px;min-width:min(100%,300px);display:flex;flex-direction:column;gap:20px;font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:#3B3585">
+    <p style="margin:0">Em 2014, a Farofa — uma SRD caramelo com opiniões fortes sobre banho — foi expulsa de três pet shops por "excesso de personalidade". A tutora dela, Marina, ficou com aquilo atravessado. Se um lugar não tinha paciência pra Farofa, o problema não era a Farofa.</p>
+    <p style="margin:0">Então ela abriu o próprio lugar. Uma sala pequena na Vila Mariana, uma banheira, um secador e uma regra inegociável: <strong style="color:#2B2277">nenhum pet sai daqui estressado</strong>. Se precisar de mais tempo, a gente dá mais tempo. Se precisar de colo, tem colo.</p>
+    <p style="margin:0">Doze anos depois, somos uma equipe de nove pessoas, três banheiras, zero gaiolas de secagem e mais de três mil pets atendidos. A Farofa se aposentou com honras — hoje ela supervisiona tudo do sofá da recepção, aceitando petiscos como pagamento.</p>
+    <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(20px,1.8vw,24px);color:#2B2277;border-left:3px solid #FF6B2C;padding-left:20px">"A gente não cuida de pets apesar da personalidade deles. Cuida por causa dela."<br><span style="font-family:'Instrument Sans',sans-serif;font-style:normal;font-size:14px;color:#6A64A8">— Marina, fundadora (e tutora da Farofa)</span></p>
+  </div>
+  <div data-reveal="120" style="flex:1 1 360px;min-width:min(100%,280px);position:relative">
+    <div style="width:100%;aspect-ratio:0.85;border-radius:52% 48% 56% 44% / 46% 52% 48% 54%;overflow:hidden;box-shadow:0 20px 50px rgba(43,34,119,0.16)">
+      <image-slot id="sobre-farofa" shape="rect" placeholder="Foto da Farofa (a fundadora de quatro patas)"></image-slot>
+    </div>
+    <div style="position:absolute;bottom:-16px;right:8%;background:#FF6B2C;color:#FFF6EA;border-radius:16px;padding:12px 20px;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;box-shadow:0 10px 26px rgba(255,107,44,0.35);transform:rotate(2deg)">Farofa, CEO honorária</div>
+  </div>
+</section>
+
+<section aria-label="Equipe" style="background:#FF6F91;border-radius:clamp(28px,4vw,48px);max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,100px) clamp(20px,4vw,44px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <h2 data-reveal="0" style="margin:0 0 12px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);letter-spacing:-0.02em;color:#FFF6EA">Gente que fala <em style="color:#FFC93C">"quem é o bebê?"</em> sem vergonha</h2>
+    <p data-reveal="60" style="margin:0 0 clamp(40px,5vw,56px);font-size:16px;color:rgba(255,246,234,0.92);max-width:520px">Nossa equipe é contratada por dois critérios: competência técnica e quantidade de fotos de animais no celular.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+      <sc-for list="{{ team }}" as="t" hint-placeholder-count="4">
+        <div data-reveal="{{ t.delay }}" style="background:#FFF6EA;border-radius:26px;padding:24px;text-align:center;transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s" style-hover="transform:translateY(-8px) rotate({{ t.tilt }});box-shadow:0 20px 44px rgba(43,34,119,0.16)">
+          <div style="width:130px;height:130px;margin:0 auto 18px;border-radius:{{ t.radius }};overflow:hidden;border:3px solid #FFC93C">
+            <image-slot id="{{ t.slotId }}" shape="rect" placeholder="{{ t.placeholder }}"></image-slot>
+          </div>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:25px">{{ t.name }}</h3>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#FF6F91;margin:6px 0 10px">{{ t.role }}</div>
+          <p style="margin:0;font-size:14.5px;line-height:1.55;color:#55517D;font-style:italic">{{ t.fact }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Nossos diferenciais" style="max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,4vw,44px)">
+  <h2 data-reveal="0" style="margin:0 0 clamp(40px,5vw,56px);font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);letter-spacing:-0.02em;max-width:700px">No que a gente <em style="color:#FF6B2C">não abre mão</em></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+    <sc-for list="{{ values }}" as="v" hint-placeholder-count="6">
+      <div data-reveal="{{ v.delay }}" style="border:1px solid rgba(43,34,119,0.14);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s, background .3s, transform .35s cubic-bezier(.22,1,.36,1)" style-hover="border-color:#FF6B2C;background:rgba(255,107,44,0.05);transform:translateY(-5px)">
+        <span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-size:34px;color:#FF6B2C;font-style:italic">{{ v.num }}</span>
+        <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px">{{ v.title }}</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#55517D">{{ v.desc }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section aria-label="Nosso espaço" style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px) clamp(80px,10vw,120px)">
+  <h2 data-reveal="0" style="margin:0 0 clamp(36px,5vw,52px);font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);letter-spacing:-0.02em">Passeie pelo <em style="color:#FF6B2C">nosso cantinho</em></h2>
+  <div style="columns:3 260px;column-gap:16px">
+    <sc-for list="{{ space }}" as="s" hint-placeholder-count="6">
+      <div data-reveal="{{ s.delay }}" style="break-inside:avoid;margin-bottom:16px;border-radius:22px;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.02)">
+        <div style="width:100%;aspect-ratio:{{ s.ratio }}">
+          <image-slot id="{{ s.slotId }}" shape="rect" placeholder="{{ s.placeholder }}"></image-slot>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div data-reveal="0" style="text-align:center;margin-top:clamp(36px,5vw,48px)">
+    <a href="Agendamento.dc.html" style="display:inline-block;font-size:16px;font-weight:600;color:#FFF6EA;background:#FF6B2C;padding:17px 36px;border-radius:999px;transition:background .25s, transform .25s" style-hover="background:#2B2277;color:#FFF6EA;transform:translateY(-3px)">Vem conhecer pessoalmente — agende</a>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const boot = () => { if (window.AumigoFX) window.AumigoFX.reveal(); else setTimeout(boot, 120); };
+    boot();
+  }
+  renderVals() {
+    return {
+      team: [
+        { name: 'Marina Duarte', role: 'Fundadora', fact: '"Tutora da Farofa e de mais dois resgatados. Chora em comercial de ração."', slotId: 'team-marina', placeholder: 'Foto: Marina', radius: '52% 48% 56% 44% / 46% 52% 48% 54%', tilt: '-1.5deg', delay: 0 },
+        { name: 'Beto Sales', role: 'Groomer sênior', fact: '"12 anos de tesoura. Mãe de 3 gatos resgatados — sim, ele insiste no \'mãe\'."', slotId: 'team-beto', placeholder: 'Foto: Beto', radius: '48% 52% 44% 56% / 54% 46% 52% 48%', tilt: '1.5deg', delay: 80 },
+        { name: 'Dra. Fernanda Lima', role: 'Veterinária parceira', fact: '"Especialista em pets idosos. Fala com os pacientes em voz de bebê, sem exceção."', slotId: 'team-fernanda', placeholder: 'Foto: Dra. Fernanda', radius: '56% 44% 52% 48% / 48% 54% 46% 52%', tilt: '-1.5deg', delay: 160 },
+        { name: 'Kaique Rocha', role: 'Recreador do day care', fact: '"Corre 5km por dia — 4 deles atrás de cachorro no quintal. Ídolo da turma da tarde."', slotId: 'team-kaique', placeholder: 'Foto: Kaique', radius: '44% 56% 48% 52% / 52% 46% 54% 48%', tilt: '1.5deg', delay: 240 },
+      ],
+      values: [
+        { num: '01', title: 'Secagem sem gaiola', desc: 'Nunca tivemos, nunca teremos. Secagem é manual, no colo ou na mesa, no ritmo de cada pet.', delay: 0 },
+        { num: '02', title: 'Produtos hipoalergênicos', desc: 'Linha completa hipoalergênica e vegana. Pele sensível não é problema, é só uma informação.', delay: 60 },
+        { num: '03', title: 'Câmeras ao vivo', desc: 'Acompanhe tudo pelo app, em tempo real. Transparência total — e vídeos fofos de bônus.', delay: 120 },
+        { num: '04', title: 'Um pet por vez', desc: 'Nada de linha de produção. Cada pet tem seu horário, seu profissional e sua atenção exclusiva.', delay: 180 },
+        { num: '05', title: 'Manejo gentil, sempre', desc: 'Sem contenção forçada. Pet estressado ganha pausa, paciência e outra tentativa — nunca força.', delay: 240 },
+        { num: '06', title: 'Preço transparente', desc: 'O valor combinado é o valor cobrado. Qualquer acréscimo é avisado antes, nunca na hora de pagar.', delay: 300 },
+      ],
+      space: [
+        { slotId: 'space-recepcao', placeholder: 'Foto: recepção (e o sofá da Farofa)', ratio: '0.8', delay: 0 },
+        { slotId: 'space-banho', placeholder: 'Foto: sala de banho', ratio: '1.2', delay: 60 },
+        { slotId: 'space-daycare', placeholder: 'Foto: quintal do day care', ratio: '0.9', delay: 120 },
+        { slotId: 'space-tosa', placeholder: 'Foto: estação de tosa', ratio: '1.1', delay: 180 },
+        { slotId: 'space-spa', placeholder: 'Foto: sala de spa', ratio: '0.75', delay: 240 },
+        { slotId: 'space-fachada', placeholder: 'Foto: fachada da loja', ratio: '1.3', delay: 300 },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

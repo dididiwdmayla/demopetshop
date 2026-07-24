@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script src="./fx.js"></script>
+<script src="./transitions.js"></script>
+<style>
+body{margin:0;background:#FFF6EA;color:#2B2277;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B2277;text-decoration:none} a:hover{color:#FF6B2C}
+::selection{background:#FF6B2C;color:#FFF6EA}
+input:focus, textarea:focus{outline:2px solid #FF6B2C;outline-offset:1px}
+</style>
+</helmet>
+<dc-import name="Nav" active="contato" hint-size="100%,72px"></dc-import>
+
+<header style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(130px,17vh,180px) clamp(20px,4vw,44px) clamp(40px,5vw,64px)">
+  <p data-reveal="0" style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#6A64A8">Contato</p>
+  <h1 data-reveal="80" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-0.02em;max-width:820px;text-wrap:balance">Fala com a gente. <em style="color:#FF6B2C;font-style:italic">Latidos também valem.</em></h1>
+<div aria-hidden="true" style="position:absolute;pointer-events:none;right:10%;top:40%;opacity:.45;transform:rotate(-14deg)"><svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#4535E8" stroke-width="3" stroke-linecap="round"><ellipse cx="32" cy="42" rx="13" ry="10"></ellipse><ellipse cx="13" cy="28" rx="5" ry="7"></ellipse><ellipse cx="25" cy="19" rx="5" ry="7"></ellipse><ellipse cx="39" cy="19" rx="5" ry="7"></ellipse><ellipse cx="51" cy="28" rx="5" ry="7"></ellipse></svg></div>
+</header>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px) clamp(80px,10vw,120px);display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start">
+  <div style="flex:1 1 400px;min-width:min(100%,300px);display:flex;flex-direction:column;gap:28px">
+    <a data-reveal="0" href="https://wa.me/5511970000000" style="display:flex;align-items:center;gap:18px;background:#2B2277;color:#FFF6EA;border-radius:24px;padding:24px 28px;transition:transform .3s cubic-bezier(.22,1,.36,1), background .3s" style-hover="transform:translateY(-4px);background:#FF6B2C;color:#FFF6EA">
+      <span style="width:52px;height:52px;flex:none;border-radius:999px;background:rgba(255,246,234,0.15);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8.8 9.2c.3 2.4 3.6 5.7 6 6l1.4-1.4-2-1.3-1 .7c-.8-.4-1.9-1.5-2.3-2.3l.7-1-1.3-2z"></path></svg></span>
+      <span><span style="display:block;font-family:'Instrument Serif',serif;font-size:22px">Chama no WhatsApp</span><span style="display:block;font-size:14px;opacity:0.8;margin-top:2px">(11) 97000-0000 · resposta em minutos no horário comercial</span></span>
+      <span aria-hidden="true" style="margin-left:auto;font-size:20px">→</span>
+    </a>
+    <div data-reveal="80" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <a href="tel:+551134567890" style="border:1.5px solid rgba(43,34,119,0.14);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s, transform .25s" style-hover="border-color:#FF6B2C;transform:translateY(-3px)"><span style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8D89BB">Telefone</span><span style="font-size:17px;font-weight:600">(11) 3456-7890</span></a>
+      <a href="mailto:oi@aumigoecia.com.br" style="border:1.5px solid rgba(43,34,119,0.14);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s, transform .25s" style-hover="border-color:#FF6B2C;transform:translateY(-3px)"><span style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8D89BB">E-mail</span><span style="font-size:17px;font-weight:600">oi@aumigoecia.com.br</span></a>
+    </div>
+    <div data-reveal="160" style="background:#EFEBFF;border-radius:24px;padding:26px 28px">
+      <h2 style="margin:0 0 16px;font-family:'Instrument Serif',serif;font-weight:400;font-size:26px">Horário de funcionamento</h2>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ hours }}" as="h" hint-placeholder-count="7">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-radius:12px;background:{{ h.bg }};transition:background .3s">
+            <span style="font-size:15px;font-weight:{{ h.weight }};color:{{ h.fg }}">{{ h.day }}<sc-if value="{{ h.isToday }}" hint-placeholder-val="{{ false }}"><span style="margin-left:10px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:#FF6B2C;color:#FFF6EA;border-radius:999px;padding:3px 10px">hoje</span></sc-if></span>
+            <span style="font-size:15px;font-weight:{{ h.weight }};color:{{ h.fg }}">{{ h.time }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div data-reveal="240" style="position:relative;border-radius:24px;overflow:hidden;border:1.5px solid rgba(43,34,119,0.14);background:#EAE6FB;min-height:260px">
+      <svg aria-hidden="true" viewBox="0 0 400 260" style="display:block;width:100%;height:260px" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="260" fill="#EAE6FB"></rect>
+        <path d="M-10 60 C 90 40, 180 90, 410 70" stroke="#D3CCF5" stroke-width="14" fill="none"></path>
+        <path d="M-10 150 C 120 130, 240 180, 410 150" stroke="#D3CCF5" stroke-width="20" fill="none"></path>
+        <path d="M80 -10 C 100 80, 60 180, 90 270" stroke="#D3CCF5" stroke-width="12" fill="none"></path>
+        <path d="M270 -10 C 250 90, 300 190, 280 270" stroke="#D3CCF5" stroke-width="16" fill="none"></path>
+        <circle cx="60" cy="210" r="26" fill="#BDE3A4"></circle>
+        <circle cx="345" cy="50" r="34" fill="#BDE3A4"></circle>
+        <circle cx="200" cy="130" r="30" fill="#FF6B2C"></circle>
+        <circle cx="200" cy="130" r="30" fill="none" stroke="#FF6B2C" stroke-width="2" opacity="0.4"><animate attributeName="r" values="30;46" dur="2s" repeatCount="indefinite"></animate><animate attributeName="opacity" values="0.4;0" dur="2s" repeatCount="indefinite"></animate></circle>
+        <text x="200" y="137" text-anchor="middle" style="font-size:22px" fill="#FFF6EA">🐾</text>
+      </svg>
+      <div style="position:absolute;left:16px;bottom:16px;background:#FFF6EA;border-radius:14px;padding:12px 18px;box-shadow:0 8px 22px rgba(43,34,119,0.15)">
+        <div style="font-weight:600;font-size:14.5px">Rua das Acácias, 128 — Vila Mariana</div>
+        <div style="font-size:13px;color:#6A64A8;margin-top:2px">a 5 min do metrô Ana Rosa · <a href="https://maps.google.com/?q=Rua+das+Acácias+128+Vila+Mariana" style="color:#FF6B2C;font-weight:600">como chegar →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-reveal="120" style="flex:1 1 380px;min-width:min(100%,300px);background:#FFFFFF;border:1.5px solid rgba(43,34,119,0.12);border-radius:28px;padding:clamp(26px,3.5vw,40px)">
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <h2 style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px">Manda sua mensagem</h2>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#55517D">Dúvida, elogio, foto do seu pet — aceitamos tudo. Respondemos em até um dia útil.</p>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:#3B3585">Seu nome
+          <input value="{{ name }}" onChange="{{ setName }}" placeholder="Como te chamamos?" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:14px 17px;border-radius:14px;border:1.5px solid {{ nameBorder }};background:#FFF6EA;color:#2B2277;transition:border-color .25s">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:#3B3585">E-mail ou WhatsApp
+          <input value="{{ contact }}" onChange="{{ setContact }}" placeholder="Pra onde respondemos?" style="font-family:'Instrument Sans',sans-serif;font-size:16px;padding:14px 17px;border-radius:14px;border:1.5px solid {{ contactBorder }};background:#FFF6EA;color:#2B2277;transition:border-color .25s">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:#3B3585">Mensagem
+          <textarea value="{{ message }}" onChange="{{ setMessage }}" rows="5" placeholder="Conta tudo. Pode incluir a raça, o drama e o apelido carinhoso." style="font-family:'Instrument Sans',sans-serif;font-size:15.5px;padding:14px 17px;border-radius:14px;border:1.5px solid {{ messageBorder }};background:#FFF6EA;color:#2B2277;resize:vertical;transition:border-color .25s"></textarea>
+        </label>
+        <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;color:#C2410C;font-weight:600">Preencha os campos destacados pra gente conseguir responder 🐾</p></sc-if>
+        <button onClick="{{ send }}" style="cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:16px;font-weight:600;color:#FFF6EA;background:#FF6B2C;border:none;padding:17px;border-radius:999px;transition:background .25s, transform .25s" style-hover="background:#2B2277;transform:translateY(-2px)">Enviar mensagem</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align:center;padding:40px 10px">
+        <div aria-hidden="true" style="width:76px;height:76px;margin:0 auto 20px;border-radius:50% 46% 52% 48% / 48% 52% 46% 54%;background:#FF6B2C;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L 9.5 18 L 20 6.5"></path></svg></div>
+        <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px">Mensagem enviada!</h2>
+        <p style="margin:12px auto 0;max-width:300px;font-size:15px;line-height:1.6;color:#55517D">Obrigado, {{ sentName }}! Respondemos em até um dia útil — provavelmente antes.</p>
+        <button onClick="{{ reset }}" style="cursor:pointer;margin-top:24px;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600;color:#2B2277;background:none;border:1.5px solid rgba(43,34,119,0.3);padding:12px 24px;border-radius:999px;transition:border-color .25s" style-hover="border-color:#FF6B2C;color:#FF6B2C">Enviar outra</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { name: '', contact: '', message: '', attempted: false, sent: false, sentName: '' };
+  componentDidMount() {
+    const boot = () => { if (window.AumigoFX) window.AumigoFX.reveal(); else setTimeout(boot, 120); };
+    boot();
+  }
+  renderVals() {
+    const s = this.state;
+    const today = new Date().getDay(); // 0=domingo
+    const hoursData = [
+      { day: 'Segunda-feira', time: '8h – 19h', dow: 1 },
+      { day: 'Terça-feira', time: '8h – 19h', dow: 2 },
+      { day: 'Quarta-feira', time: '8h – 19h', dow: 3 },
+      { day: 'Quinta-feira', time: '8h – 19h', dow: 4 },
+      { day: 'Sexta-feira', time: '8h – 19h', dow: 5 },
+      { day: 'Sábado', time: '8h – 17h', dow: 6 },
+      { day: 'Domingo', time: 'fechado (dia de sofá)', dow: 0 },
+    ];
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    const missing = (v) => s.attempted && !v.trim();
+    const border = (v) => missing(v) ? '#C2410C' : 'rgba(43,34,119,0.16)';
+    return {
+      hours: hoursData.map((h) => ({
+        ...h,
+        isToday: h.dow === today,
+        bg: h.dow === today ? '#FFF6EA' : 'transparent',
+        weight: h.dow === today ? 600 : 400,
+        fg: h.dow === 0 ? '#8D89BB' : '#2B2277',
+      })),
+      name: s.name, contact: s.contact, message: s.message,
+      setName: set('name'), setContact: set('contact'), setMessage: set('message'),
+      nameBorder: border(s.name), contactBorder: border(s.contact), messageBorder: border(s.message),
+      showError: s.attempted && (!s.name.trim() || !s.contact.trim() || !s.message.trim()),
+      notSent: !s.sent, sent: s.sent, sentName: s.sentName,
+      send: () => {
+        if (!s.name.trim() || !s.contact.trim() || !s.message.trim()) { this.setState({ attempted: true }); return; }
+        this.setState({ sent: true, sentName: s.name.trim().split(' ')[0], attempted: false });
+      },
+      reset: () => this.setState({ sent: false, name: '', contact: '', message: '' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

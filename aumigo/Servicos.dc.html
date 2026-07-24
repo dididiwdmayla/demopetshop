@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script src="./fx.js"></script>
+<script src="./transitions.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFF6EA;color:#2B2277;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B2277;text-decoration:none} a:hover{color:#FF6B2C}
+::selection{background:#FF6B2C;color:#FFF6EA}
+</style>
+</helmet>
+<dc-import name="Nav" active="servicos" hint-size="100%,72px"></dc-import>
+
+<header style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(130px,17vh,180px) clamp(20px,4vw,44px) clamp(48px,6vw,72px)">
+  <p data-reveal="0" style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#6A64A8">Serviços</p>
+  <h1 data-reveal="80" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1.04;letter-spacing:-0.02em;max-width:820px;text-wrap:balance">Tudo o que seu pet precisa. <em style="color:#FF6B2C;font-style:italic">E mais um pouco.</em></h1>
+  <p data-reveal="160" style="margin:24px 0 0;max-width:560px;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#55517D">Do banho de rotina ao dia de spa completo, cada serviço foi pensado para o conforto dele — e para a sua tranquilidade. Preços transparentes, sem letras miúdas.</p>
+<div aria-hidden="true" style="position:absolute;pointer-events:none;right:7%;top:38%;opacity:.5;transform:rotate(15deg)"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="1.5" stroke-linecap="round"><circle cx="6.2" cy="8.2" r="2.6"></circle><circle cx="8.2" cy="6.2" r="2.6"></circle><circle cx="17.8" cy="15.8" r="2.6"></circle><circle cx="15.8" cy="17.8" r="2.6"></circle><path d="M8.8 8.8 L15.2 15.2" stroke-width="3.2"></path></svg></div>
+</header>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,44px);display:flex;flex-direction:column;gap:clamp(56px,8vw,96px)">
+  <sc-for list="{{ details }}" as="d" hint-placeholder-count="6">
+    <section aria-label="{{ d.title }}" data-reveal="0" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,4vw,64px);flex-direction:{{ d.dir }}">
+      <div style="flex:1 1 380px;min-width:min(100%,300px)">
+        <div style="width:100%;aspect-ratio:1.15;border-radius:{{ d.radius }};overflow:hidden;box-shadow:0 18px 44px rgba(43,34,119,0.14)">
+          <image-slot id="{{ d.slotId }}" shape="rect" placeholder="{{ d.placeholder }}"></image-slot>
+        </div>
+      </div>
+      <div style="flex:1 1 420px;min-width:min(100%,300px)">
+        <span style="display:inline-block;font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#FF6B2C;background:rgba(255,107,44,0.1);padding:6px 14px;border-radius:999px">{{ d.tag }}</span>
+        <h2 style="margin:18px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.8vw,50px);letter-spacing:-0.02em;line-height:1.08">{{ d.title }}</h2>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.65;color:#55517D">{{ d.desc }}</p>
+        <ul style="margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ d.includes }}" as="it" hint-placeholder-count="3">
+            <li style="display:flex;align-items:baseline;gap:10px;font-size:15px;color:#3B3585"><span aria-hidden="true" style="color:#FF6B2C;font-weight:700">✓</span>{{ it }}</li>
+          </sc-for>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+          <span style="font-size:14px;font-weight:600;color:#2B2277;background:#EFEBFF;padding:10px 18px;border-radius:999px">⏱ {{ d.duration }}</span>
+          <span style="font-size:14px;font-weight:600;color:#FFF6EA;background:#2B2277;padding:10px 18px;border-radius:999px">{{ d.price }}</span>
+        </div>
+      </div>
+    </section>
+  </sc-for>
+</div>
+
+<section aria-label="Tabela de preços" style="background:#4535E8;color:#FFF6EA;margin-top:clamp(72px,10vw,120px);padding:clamp(72px,9vw,110px) clamp(20px,4vw,44px)">
+  <div style="max-width:1080px;margin:0 auto">
+    <h2 data-reveal="0" style="margin:0 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);letter-spacing:-0.02em">Preços por <em style="color:#FFC93C">porte</em></h2>
+    <p data-reveal="60" style="margin:0 0 clamp(36px,5vw,48px);font-size:16px;color:#B6B1E3;max-width:520px">Valores de referência para pelagem curta. Pelagem longa ou embolada pode ter acréscimo — a gente sempre avisa antes.</p>
+    <div data-reveal="120" style="background:rgba(255,246,234,0.05);border:1px solid rgba(255,246,234,0.14);border-radius:28px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:minmax(140px,1.6fr) repeat(3,minmax(80px,1fr));gap:0;padding:20px clamp(16px,3vw,32px);border-bottom:1px solid rgba(255,246,234,0.14);font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#B6B1E3">
+        <span>Serviço</span><span style="text-align:center">Pequeno<br><span style="font-weight:400;text-transform:none;letter-spacing:0">até 10kg</span></span><span style="text-align:center">Médio<br><span style="font-weight:400;text-transform:none;letter-spacing:0">10–25kg</span></span><span style="text-align:center">Grande<br><span style="font-weight:400;text-transform:none;letter-spacing:0">25kg+</span></span>
+      </div>
+      <sc-for list="{{ priceRows }}" as="r" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:minmax(140px,1.6fr) repeat(3,minmax(80px,1fr));align-items:center;padding:18px clamp(16px,3vw,32px);border-bottom:1px solid {{ r.border }};transition:background .25s" style-hover="background:rgba(255,107,44,0.12)">
+          <span style="font-family:'Instrument Serif',serif;font-size:19px">{{ r.name }}</span>
+          <span style="text-align:center;font-size:15px;font-weight:600">{{ r.p }}</span>
+          <span style="text-align:center;font-size:15px;font-weight:600">{{ r.m }}</span>
+          <span style="text-align:center;font-size:15px;font-weight:600">{{ r.g }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <p data-reveal="0" style="margin:20px 0 0;font-size:13.5px;color:#D6D2FF">Pacotes mensais com 15% de desconto · Táxi pet: R$ 25 por trecho na região · Valores em reais, atualizados em julho de 2026.</p>
+  </div>
+</section>
+
+<section aria-label="Perguntas frequentes" style="max-width:840px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,4vw,44px)">
+  <h2 data-reveal="0" style="margin:0 0 clamp(36px,5vw,48px);font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(36px,4.6vw,56px);letter-spacing:-0.02em;text-align:center">Perguntas que <em style="color:#FF6B2C">todo tutor</em> faz</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+      <div data-reveal="{{ f.delay }}" style="background:{{ f.bg }};border:1px solid rgba(43,34,119,0.12);border-radius:20px;overflow:hidden;transition:background .3s">
+        <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 24px;font-family:'Instrument Sans',sans-serif;font-size:17px;font-weight:600;color:#2B2277">
+          {{ f.q }}
+          <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:999px;background:{{ f.iconBg }};color:{{ f.iconFg }};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:400;transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s;transform:{{ f.iconT }}">+</span>
+        </button>
+        <div style="max-height:{{ f.maxH }};overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)">
+          <p style="margin:0;padding:0 24px 24px;font-size:15.5px;line-height:1.65;color:#55517D">{{ f.a }}</p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div data-reveal="0" style="text-align:center;margin-top:clamp(40px,6vw,56px)">
+    <p style="margin:0 0 20px;font-size:16px;color:#55517D">Ficou com alguma dúvida? A gente responde rapidinho.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="Agendamento.dc.html" style="font-size:16px;font-weight:600;color:#FFF6EA;background:#FF6B2C;padding:16px 32px;border-radius:999px;transition:background .25s, transform .25s" style-hover="background:#2B2277;color:#FFF6EA;transform:translateY(-3px)">Agendar horário</a>
+      <a href="Contato.dc.html" style="font-size:16px;font-weight:600;color:#2B2277;border:1.5px solid rgba(43,34,119,0.3);padding:16px 32px;border-radius:999px;transition:border-color .25s, background .25s, transform .25s" style-hover="border-color:#2B2277;background:#2B2277;color:#FFF6EA;transform:translateY(-3px)">Falar com a gente</a>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { openFaq: 0 };
+  componentDidMount() {
+    const boot = () => { if (window.AumigoFX) window.AumigoFX.reveal(); else setTimeout(boot, 120); };
+    boot();
+  }
+  renderVals() {
+    const radii = ['56% 44% 52% 48% / 48% 54% 46% 52%', '44% 56% 48% 52% / 52% 46% 54% 48%'];
+    const detailsData = [
+      { tag: 'O clássico', title: 'Banho & Tosa', desc: 'O combo que fez nossa fama. Banho morno com shampoo hipoalergênico, secagem sem gaiola (sempre) e tosa no estilo que combina com a personalidade dele — da máquina completa ao acabamento na tesoura.', includes: ['Banho com produtos hipoalergênicos', 'Secagem manual, sem gaiola', 'Tosa completa ou na tesoura', 'Corte de unhas e limpeza de ouvidos', 'Perfume e lencinho no final'], duration: '1h30 a 2h30', price: 'R$ 60 – R$ 140', slotId: 'det-banho', placeholder: 'Foto: banho & tosa' },
+      { tag: 'Rapidinho', title: 'Tosa Higiênica', desc: 'Manutenção entre tosas: aparamos as regiões íntimas, patinhas e ao redor dos olhos. Seu pet fica confortável, limpo e pronto pra mais algumas semanas de aventuras.', includes: ['Tosa das regiões higiênicas', 'Aparo de patas e face', 'Corte de unhas incluso'], duration: '30 a 45 min', price: 'R$ 40 – R$ 70', slotId: 'det-higienica', placeholder: 'Foto: tosa higiênica' },
+      { tag: 'Dia de rainha (ou rei)', title: 'Hidratação & Spa', desc: 'Máscara de hidratação profunda, escovação demorada, massagem relaxante e aquele brilho de pelagem que rende elogios no parque. Alguns pets cochilam no meio. A gente entende.', includes: ['Hidratação com máscara vegana', 'Escovação e desembolo profundo', 'Massagem relaxante', 'Finalização com sérum de brilho'], duration: '2h a 3h', price: 'R$ 90 – R$ 180', slotId: 'det-spa', placeholder: 'Foto: spa' },
+      { tag: 'Enquanto você trabalha', title: 'Day Care', desc: 'Um dia inteiro de recreação supervisionada, com turmas separadas por porte e temperamento, pausas para descanso e câmeras ao vivo para você espiar entre uma reunião e outra.', includes: ['Recreação supervisionada o dia todo', 'Turmas por porte e temperamento', 'Câmeras ao vivo pelo app', 'Relatório do dia com fotos'], duration: 'meio período ou integral', price: 'R$ 75 – R$ 120 / dia', slotId: 'det-daycare', placeholder: 'Foto: day care' },
+      { tag: 'Porta a porta', title: 'Táxi Pet', desc: 'Buscamos e devolvemos seu pet em casa, em veículo climatizado, com caixa de transporte ou cinto de segurança pet. Motorista apaixonado por animais — requisito da vaga, sério.', includes: ['Veículo climatizado e higienizado', 'Cinto de segurança ou caixa de transporte', 'Aviso por WhatsApp na chegada'], duration: 'conforme a região', price: 'R$ 25 – R$ 45 / trecho', slotId: 'det-taxi', placeholder: 'Foto: táxi pet' },
+      { tag: 'Saúde em dia', title: 'Veterinário parceiro', desc: 'Atendimento clínico no próprio espaço com a Dra. Fernanda, nossa veterinária parceira: consultas de rotina, vacinas e orientação. Para emergências, indicamos a rede 24h mais próxima.', includes: ['Consultas de rotina às terças e quintas', 'Vacinas com registro na carteirinha', 'Orientação de saúde e nutrição'], duration: '30 a 40 min por consulta', price: 'R$ 120 – R$ 160', slotId: 'det-vet', placeholder: 'Foto: veterinária' },
+    ];
+    const details = detailsData.map((d, i) => ({ ...d, dir: i % 2 ? 'row-reverse' : 'row', radius: radii[i % 2] }));
+    const rows = [
+      { name: 'Banho', p: 'R$ 60', m: 'R$ 80', g: 'R$ 105' },
+      { name: 'Banho & Tosa', p: 'R$ 95', m: 'R$ 115', g: 'R$ 140' },
+      { name: 'Tosa Higiênica', p: 'R$ 40', m: 'R$ 55', g: 'R$ 70' },
+      { name: 'Hidratação & Spa', p: 'R$ 90', m: 'R$ 130', g: 'R$ 180' },
+      { name: 'Day Care (integral)', p: 'R$ 95', m: 'R$ 105', g: 'R$ 120' },
+      { name: 'Consulta veterinária', p: 'R$ 120', m: 'R$ 140', g: 'R$ 160' },
+    ];
+    const priceRows = rows.map((r, i) => ({ ...r, border: i === rows.length - 1 ? 'transparent' : 'rgba(255,246,234,0.1)' }));
+    const faqData = [
+      { q: 'Quais vacinas são exigidas?', a: 'Para banho e tosa: V8/V10 e antirrábica em dia. Para day care, também exigimos a vacina de gripe canina (KC) e vermifugação recente. Traga a carteirinha na primeira visita — depois fica tudo registrado no nosso sistema.' },
+      { q: 'Quanto tempo demora um banho?', a: 'Entre 1h30 e 2h30, dependendo do porte e da pelagem. A gente não corre: secagem manual leva tempo mesmo. Você recebe um WhatsApp assim que ele estiver pronto, cheiroso e convencido.' },
+      { q: 'Vocês atendem pets idosos ou com necessidades especiais?', a: 'Sim, com todo o cuidado extra que eles merecem: horários mais calmos, pausas, piso antiderrapante e uma equipe treinada para lidar com limitações de mobilidade, audição ou visão. Conte tudo no agendamento para prepararmos a recepção.' },
+      { q: 'Meu pet é medroso ou reativo. E agora?', a: 'Acontece muito, e temos paciência de sobra. Trabalhamos com adaptação gradual, manejo gentil e, se preciso, sessões mais curtas nas primeiras visitas. Nunca usamos contenção forçada — se o pet não está bem, a gente para e conversa com você.' },
+      { q: 'Posso acompanhar meu pet durante o serviço?', a: 'Pode acompanhar pelas câmeras ao vivo no nosso app — de casa, do trabalho, da praia. No espaço, preferimos que o tutor não fique na sala de banho: a maioria dos pets fica mais calma sem a plateia favorita por perto.' },
+      { q: 'E se eu precisar cancelar ou remarcar?', a: 'Sem drama: cancele ou remarque até 3 horas antes pelo WhatsApp, sem custo. Faltas sem aviso em horários de pico podem ter taxa de 30% na próxima visita — mas a gente sempre conversa antes.' },
+    ];
+    const { openFaq } = this.state;
+    const faqs = faqData.map((f, i) => {
+      const open = openFaq === i;
+      return {
+        ...f, delay: i * 50, open,
+        bg: open ? '#EFEBFF' : '#FFF6EA',
+        iconBg: open ? '#FF6B2C' : 'rgba(43,34,119,0.08)',
+        iconFg: open ? '#FFF6EA' : '#2B2277',
+        iconT: open ? 'rotate(45deg)' : 'none',
+        maxH: open ? '260px' : '0px',
+        toggle: () => this.setState({ openFaq: open ? -1 : i }),
+      };
+    });
+    return { details, priceRows, faqs };
+  }
+}
+</script>
+</body>
+</html>
