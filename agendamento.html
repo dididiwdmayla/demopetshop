@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agendamento — Aumigo & Cia</title>
+<meta name="description" content="Agende banho, tosa, spa, day care ou táxi pet em cinco passos rápidos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/transitions.js" defer></script>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Aumigo e Cia — início">Aumigo <em>&amp;</em> Cia</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <a href="agendamento.html" class="nav-cta nav-cta-desktop">Agendar</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+<div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true">
+  <nav aria-label="Menu móvel">
+    <a href="index.html" style="animation-delay:0ms">Início</a>
+    <a href="servicos.html" style="animation-delay:60ms">Serviços</a>
+    <a href="sobre.html" style="animation-delay:120ms">Sobre</a>
+    <a href="contato.html" style="animation-delay:180ms">Contato</a>
+    <a href="agendamento.html" class="active" style="animation-delay:240ms">Agendamento</a>
+  </nav>
+  <a href="agendamento.html" class="nav-mobile-cta">Agendar horário</a>
+  <div class="nav-mobile-addr">Rua das Acácias, 128 · Seg a Sáb, 8h–19h</div>
+</div>
+
+<main style="max-width:880px;margin:0 auto;padding:clamp(120px,16vh,160px) clamp(20px,4vw,44px) clamp(72px,10vw,110px)">
+  <header style="text-align:center;margin-bottom:clamp(36px,5vw,52px)">
+    <h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,5.4vw,66px);letter-spacing:-0.02em;line-height:1.05">Vamos marcar esse <em style="color:#FF6B2C;font-style:italic">mimo</em>?</h1>
+    <p id="header-sub" style="margin:16px auto 0;max-width:440px;font-size:16px;line-height:1.6;color:#55517D">Cinco passinhos e pronto. Mais fácil que convencer um gato a entrar na caixa de transporte.</p>
+  </header>
+
+  <div id="stepper-wrap">
+    <nav class="stepper" id="stepper" aria-label="Etapas do agendamento"></nav>
+  </div>
+
+  <section class="wizard-step" data-step="1" aria-label="Escolha o serviço">
+    <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">O que ele vai ganhar hoje?</h2>
+    <div class="service-cards" id="service-cards"></div>
+    <p role="alert" id="err-1" style="margin:16px 0 0;font-size:14px;color:#C2410C;font-weight:600" hidden>Escolha um serviço para continuar 🐾</p>
+  </section>
+
+  <section class="wizard-step" data-step="2" aria-label="Porte e dados do pet" hidden>
+    <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Sobre o seu pet</h2>
+    <div class="size-cards" id="size-cards"></div>
+    <p role="alert" id="err-2-size" style="margin:12px 0 0;font-size:14px;color:#C2410C;font-weight:600" hidden>Escolha o porte do seu pet</p>
+    <div style="display:flex;flex-direction:column;gap:18px;margin-top:26px">
+      <label class="form-field" id="pet-name-field">Nome do pet
+        <input id="pet-name" placeholder="Ex.: Farofa">
+        <span role="alert" id="err-2-name" class="field-error" hidden>Como ele atende? Precisamos do nome 🙂</span>
+      </label>
+      <label class="form-field">Algo que a gente precise saber? <span style="font-weight:400;color:#8D89BB">(opcional)</span>
+        <textarea id="pet-notes" rows="3" placeholder="Medos, alergias, manias, pelagem embolada, fase de dieta..."></textarea>
+      </label>
+    </div>
+  </section>
+
+  <section class="wizard-step" data-step="3" aria-label="Data e horário" hidden>
+    <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Quando fica bom pra vocês?</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <div class="calendar-card">
+        <div class="calendar-head">
+          <button type="button" id="cal-prev" class="calendar-nav-btn" aria-label="Mês anterior">←</button>
+          <span class="calendar-month" id="calendar-month"></span>
+          <button type="button" id="cal-next" class="calendar-nav-btn" aria-label="Próximo mês">→</button>
+        </div>
+        <div class="calendar-weekdays" id="calendar-weekdays"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <p class="calendar-hint">Fechado aos domingos. Dias passados indisponíveis.</p>
+      </div>
+      <div style="flex:1 1 280px;min-width:min(100%,260px)">
+        <div id="slots-panel" hidden>
+          <h3 style="margin:0 0 14px;font-size:15px;font-weight:600;color:#3B3585">Horários para <span style="color:#FF6B2C" id="date-label"></span></h3>
+          <div class="slot-grid" id="slot-grid"></div>
+          <p class="calendar-hint">Horários riscados já foram reservados.</p>
+        </div>
+        <div id="slots-empty" class="slots-empty">← Escolha um dia no calendário para ver os horários livres</div>
+        <p role="alert" id="err-3" style="margin:14px 0 0;font-size:14px;color:#C2410C;font-weight:600" hidden>Escolha dia e horário para continuar</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wizard-step" data-step="4" aria-label="Dados do tutor" style="max-width:520px;margin:0 auto" hidden>
+    <h2 style="margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Agora, sobre você</h2>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <label class="form-field" id="owner-name-field">Seu nome
+        <input id="owner-name" placeholder="Nome e sobrenome" autocomplete="name">
+        <span role="alert" id="err-4-name" class="field-error" hidden>Precisamos saber quem vem com ele 🙂</span>
+      </label>
+      <label class="form-field" id="owner-phone-field">WhatsApp
+        <input id="owner-phone" placeholder="(11) 90000-0000" inputmode="tel" autocomplete="tel">
+        <span role="alert" id="err-4-phone" class="field-error" hidden>Digite um telefone válido com DDD — é por ele que avisamos quando o pet estiver pronto</span>
+      </label>
+      <label class="form-field">E-mail <span style="font-weight:400;color:#8D89BB">(opcional, para o lembrete)</span>
+        <input id="owner-email" placeholder="voce@email.com" inputmode="email" autocomplete="email">
+      </label>
+    </div>
+  </section>
+
+  <section class="wizard-step" data-step="5" aria-label="Confirmação" style="max-width:560px;margin:0 auto;text-align:center" hidden>
+    <div aria-hidden="true" style="width:88px;height:88px;margin:0 auto 24px;border-radius:50% 46% 52% 48% / 48% 52% 46% 54%;background:#FF6B2C;display:flex;align-items:center;justify-content:center;animation:aumigoPop .6s cubic-bezier(.22,1,.36,1)">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L 9.5 18 L 20 6.5"></path></svg>
+    </div>
+    <h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4vw,42px);letter-spacing:-0.02em">Tudo certo, <em style="color:#FF6B2C;font-style:italic" id="confirm-pet-name"></em> tem hora marcada!</h2>
+    <p style="margin:14px auto 0;max-width:400px;font-size:16px;line-height:1.6;color:#55517D">Protocolo <strong id="protocol"></strong>. Enviamos a confirmação no seu WhatsApp. Pode avisar que o dia de spa vem aí. 🐾</p>
+    <div class="confirm-summary" id="confirm-summary"></div>
+    <div class="confirm-price" style="margin-top:14px">
+      <span class="confirm-price-label">Valor estimado</span>
+      <span class="confirm-price-value" id="confirm-price"></span>
+    </div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+      <a href="index.html" class="btn-outline" style="padding:15px 30px;font-size:15px">Voltar ao início</a>
+      <button type="button" id="restart-btn" class="btn-next" style="margin-left:0">Agendar outro pet</button>
+    </div>
+  </section>
+
+  <div class="wizard-nav" id="wizard-nav">
+    <button type="button" id="back-btn" class="btn-back" hidden>← Voltar</button>
+    <button type="button" id="next-btn" class="btn-next">Continuar →</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,88px) clamp(20px,4vw,44px) 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(36px,6vw,80px);justify-content:space-between">
+      <div style="max-width:340px;display:flex;flex-direction:column;gap:16px">
+        <a href="index.html" style="font-family:'Instrument Serif',serif;font-size:34px;color:#FFF6EA">Aumigo <span style="color:#FF6B2C;font-style:italic">&amp;</span> Cia</a>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#B6B1E3">Banho, tosa, spa e mimos para quem te recebe abanando o rabo. Desde 2014 cuidando dos pets do bairro como se fossem nossos — porque, sinceramente, um pouquinho eles são.</p>
+        <div style="display:flex;gap:12px;margin-top:4px">
+          <a href="#" aria-label="Instagram" class="social-icon" style="width:40px;height:40px;border:1px solid rgba(216,220,201,0.3);border-radius:999px;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="#FFF6EA" stroke="none"></circle></svg></a>
+          <a href="#" aria-label="Facebook" class="social-icon" style="width:40px;height:40px;border:1px solid rgba(216,220,201,0.3);border-radius:999px;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="https://wa.me/5511970000000" aria-label="WhatsApp" class="social-icon" style="width:40px;height:40px;border:1px solid rgba(216,220,201,0.3);border-radius:999px;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8.8 9.2c.3 2.4 3.6 5.7 6 6l1.4-1.4-2-1.3-1 .7c-.8-.4-1.9-1.5-2.3-2.3l.7-1-1.3-2z"></path></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Páginas" style="display:flex;flex-direction:column;gap:12px;min-width:130px">
+        <span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8D89BB;font-weight:600">Navegue</span>
+        <a href="index.html" class="footer-link" style="font-size:15px">Início</a>
+        <a href="servicos.html" class="footer-link" style="font-size:15px">Serviços</a>
+        <a href="sobre.html" class="footer-link" style="font-size:15px">Sobre</a>
+        <a href="agendamento.html" class="footer-link" style="font-size:15px">Agendamento</a>
+        <a href="contato.html" class="footer-link" style="font-size:15px">Contato</a>
+      </nav>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:170px">
+        <span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8D89BB;font-weight:600">Horários</span>
+        <div style="font-size:15px;line-height:2;color:#DDD9F6">Seg a Sex · 8h às 19h<br>Sábado · 8h às 17h<br>Domingo · só carinho em casa</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:200px">
+        <span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8D89BB;font-weight:600">Fale com a gente</span>
+        <a href="tel:+551134567890" class="footer-link" style="font-size:15px">(11) 3456-7890</a>
+        <a href="https://wa.me/5511970000000" class="footer-link" style="font-size:15px">(11) 97000-0000 · WhatsApp</a>
+        <a href="mailto:oi@aumigoecia.com.br" class="footer-link" style="font-size:15px">oi@aumigoecia.com.br</a>
+        <span style="font-size:15px;color:#B6B1E3">Rua das Acácias, 128 — Vila Mariana, São Paulo</span>
+      </div>
+    </div>
+    <div style="margin-top:clamp(44px,6vw,64px);padding-top:24px;border-top:1px solid rgba(216,220,201,0.15);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;color:#8D89BB">© 2026 Aumigo &amp; Cia · Feito com carinho e pelos de cachorro no teclado.</span>
+      <a href="agendamento.html" class="footer-cta" style="font-size:13px;font-weight:600;color:#FFC93C">Agendar um horário →</a>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/5511970000000" aria-label="Conversar no WhatsApp" class="whatsapp-fab" style="position:fixed;right:22px;bottom:22px;z-index:70;width:56px;height:56px;border-radius:999px;background:#2B2277;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(43,34,119,0.35)">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8.8 9.2c.3 2.4 3.6 5.7 6 6l1.4-1.4-2-1.3-1 .7c-.8-.4-1.9-1.5-2.3-2.3l.7-1-1.3-2z"></path></svg>
+</a>
+
+<script src="assets/js/nav.js" defer></script>
+<script type="module" src="assets/js/agendamento.js"></script>
+</body>
+</html>
